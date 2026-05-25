@@ -18,6 +18,7 @@ struct Info: Codable {
 }
 
 struct ContentView: View {
+    @State private var infos = [Info]()
     var body: some View {
         VStack {
             Image(systemName: "globe")
@@ -27,6 +28,26 @@ struct ContentView: View {
         }
         .padding()
     }
+    
+    func fetchData() async {
+        guard let url = URL(string: "https://www.breakingbadapi.com/api/characters") else {
+            print("url doesn't exists")
+            return
+        }
+        
+        do {
+            let (data, _) = try await URLSession.shared.data(from: url)
+            if let decodedResponse = try?
+                JSONDecoder().decode([Info].self, from: data){
+                infos =  decodedResponse
+            }
+            
+            
+        } catch {
+            print("failed to fetch data")
+        }
+    }
+    
 }
 
 #Preview {
