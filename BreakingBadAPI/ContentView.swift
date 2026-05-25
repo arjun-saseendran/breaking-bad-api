@@ -7,6 +7,16 @@
 
 import SwiftUI
 
+struct Info: Codable {
+    var char_id: Int
+    var name: String
+    var birthday: String
+    var status: String
+    var appearance: [Int]
+    var portrayed: String
+    
+}
+
 struct ContentView: View {
     var body: some View {
         VStack {
