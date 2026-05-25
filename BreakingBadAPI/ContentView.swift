@@ -20,13 +20,18 @@ struct Info: Codable {
 struct ContentView: View {
     @State private var infos = [Info]()
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationView{
+            List(infos, id: \.char_id){ info in
+                VStack(alignment: .leading){
+                    Text("Name: \(info.name)")
+                    Text("Appearance : \(info.appearance.count)")
+                    Text("Nickname: \(info.birthday)")
+                }
+                
+            }.task {
+                await fetchData()
+            }
         }
-        .padding()
     }
     
     func fetchData() async {
